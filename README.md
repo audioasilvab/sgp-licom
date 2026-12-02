@@ -1,25 +1,25 @@
-# Sistema de Gestión de Pasantías Académicas
+# Academic Internship Management System
 
-Aplicación web para gestionar el proceso de pasantías académicas de la Universidad del Zulia, Facultad Experimental de Ciencias, Licenciatura en Computación.
+Web application for managing the academic internship process for the Bachelor’s degree in Computing at the Experimental Faculty of Sciences, University of Zulia.
 
-El sistema implementa los cinco actores del proceso (coordinación, estudiante, empresa, tutor académico y tutor empresarial), la doble validación de postulaciones, el seguimiento de horas, las evaluaciones de los tutores y la emisión de cartas de aceptación y constancias de culminación.
+The system incorporates the five participants in the process (coordination, student, company, academic supervisor, and workplace supervisor), a dual validation process for applications, hour tracking, supervisor evaluations, and the issuance of acceptance letters and certificates of completion.
 
-## Tecnologías
+## Technologies
 
 - **Backend:** Node.js, Express 5
-- **Base de datos:** SQLite mediante `node:sqlite` (`DatabaseSync`), sin dependencias nativas
-- **Autenticación:** JWT en cookie `httpOnly`, contraseñas con bcrypt
-- **Validación:** Zod
-- **Seguridad:** Helmet con Content Security Policy, rate limit en autenticación, control de acceso por rol
-- **Frontend:** HTML, CSS y JavaScript modular (ESM), sin frameworks
-- **Pruebas:** `node:test` con flujo completo de extremo a extremo
+- **Database:** SQLite via `node:sqlite` (`DatabaseSync`), with no native dependencies
+- **Authentication:** JWT in an `httpOnly` cookie, passwords hashed with bcrypt
+- **Validation:** Zod
+- **Security:** Helmet with Content Security Policy, rate limiting for authentication, role-based access control
+- **Frontend:** HTML, CSS, and modular JavaScript (ESM), with no frameworks
+- **Testing:** `node:test` with a full end-to-end workflow
 
-Requiere **Node.js 22.5 o superior** por el módulo integrado `node:sqlite`.
+Requires **Node.js 22.5 or higher** due to the built-in `node:sqlite` module.
 
-## Instalación local
+## Local installation
 
 ```bash
-git clone <url-del-repositorio>
+git clone <repository-url>
 cd si
 npm install
 cp .env.example .env
@@ -27,125 +27,123 @@ npm run db:reset
 npm start
 ```
 
-Abre `http://localhost:3000`. El comando `npm run db:reset` elimina la base existente y carga los datos de demostración.
+Open `http://localhost:3000`. The command `npm run db:reset` deletes the existing database and loads the demo data.
 
-Para desarrollo con recarga automática:
+For development with automatic reloading:
 
 ```bash
 npm run dev
 ```
 
-## Variables de entorno
+## Environment Variables
 
-| Variable | Descripción | Valor por defecto |
+| Variable | Description | Default Value |
 | --- | --- | --- |
-| `PORT` | Puerto del servidor HTTP | `3000` |
-| `NODE_ENV` | `development`, `production` o `test` | `development` |
-| `JWT_SECRET` | Clave para firmar los tokens (obligatoria en producción) | Clave de desarrollo |
-| `JWT_EXPIRES_IN` | Vigencia del token | `8h` |
-| `DB_FILE` | Ruta del archivo SQLite | `./data/pasantias.db` |
-| `MIN_HOURS` | Horas mínimas de una pasantía | `240` |
-| `MAX_WEEKLY_HOURS` | Máximo de horas semanales | `40` |
-| `SEED_DEMO` | Cargar datos demo si la base está vacía | `true` |
+| `PORT` | HTTP server port | `3000` |
+| `NODE_ENV` | `development`, `production`, or `test` | `development` |
+| `JWT_SECRET` | Key used to sign tokens (required in production) | Development key |
+| `JWT_EXPIRES_IN` | Token validity duration | `8h` |
+| `DB_FILE` | Path to the SQLite file | `./data/pasantias.db` |
+| `MIN_HOURS` | Minimum hours for an internship | `240` |
+| `MAX_WEEKLY_HOURS` | Maximum weekly hours | `40` |
+| `SEED_DEMO` | Load demo data if the database is empty | `true` |
 
-## Cuentas de demostración
+All accounts use the password **`Pasantia123*`**.
 
-Todas las cuentas usan la contraseña **`Pasantia123*`**.
-
-| Rol | Correo |
+| Role | Email |
 | --- | --- |
-| Coordinador | `coordinador@pasantias.edu.ve` |
-| Estudiante | `estudiante@pasantias.edu.ve` |
-| Estudiante | `carlos@pasantias.edu.ve` |
-| Empresa verificada | `empresa@techsoluciones.com` |
-| Empresa sin verificar | `empresa@datalab.com` |
-| Tutor académico | `tutor.academico@pasantias.edu.ve` |
-| Tutor académico | `tutor.academico2@pasantias.edu.ve` |
-| Tutor empresarial | `tutor.empresarial@techsoluciones.com` |
-| Tutor empresarial | `tutor.empresarial2@techsoluciones.com` |
+| Coordinator | `coordinador@pasantias.edu.ve` |
+| Student | `estudiante@pasantias.edu.ve` |
+| Student | `carlos@pasantias.edu.ve` |
+| Verified company | `empresa@techsoluciones.com` |
+| Unverified company | `empresa@datalab.com` |
+| Academic tutor | `tutor.academico@pasantias.edu.ve` |
+| Academic tutor | `tutor.academico2@pasantias.edu.ve` |
+| Corporate tutor | `tutor.empresarial@techsoluciones.com` |
+| Corporate tutor | `tutor.empresarial2@techsoluciones.com` |
 
-## Roles y flujo del proceso
+## Roles and Process Flow
 
-1. **Empresa:** registra una oferta de pasantía. Solo las empresas verificadas pueden publicar ofertas.
-2. **Coordinación:** valida la oferta y la publica, o la rechaza indicando el motivo.
-3. **Estudiante:** explora las ofertas publicadas y envía una postulación con carta de motivación. Solo puede mantener una postulación activa.
-4. **Empresa:** revisa candidatos y los marca como preseleccionados o rechazados.
-5. **Coordinación:** aprueba la postulación preseleccionada, asigna un tutor académico y un tutor empresarial, y genera la carta de aceptación. Esta es la doble validación.
-6. **Estudiante:** registra las horas realizadas. El tutor empresarial (o la coordinación) las valida o rechaza.
-7. **Tutores:** registran su evaluación con calificación de 0 a 20.
-8. **Coordinación:** finaliza la pasantía cuando se cumple el 100% de las horas y existen ambas evaluaciones. Se emite la constancia de culminación.
+1. **Company:** Registers an internship offer. Only verified companies may post offers.
+2. **Coordination:** Validates and publishes the offer, or rejects it, providing a reason.
+3. **Student:** Explores published offers and submits an application, including a cover letter. A student may have only one active application at a time.
+4. **Company:** Reviews candidates and marks them as either shortlisted or rejected.
+5. **Coordination:** Approves the shortlisted application, assigns an academic supervisor and a company supervisor, and generates an acceptance letter. This constitutes the dual validation process.
+6. **Student:** Logs the hours completed. The company supervisor (or the coordination team) validates or rejects these entries.
+7. **Supervisors:** Submit their evaluations, assigning a grade from 0 to 20.
+8. **Coordination:** Finalizes the internship once 100% of the required hours have been completed and both evaluations have been submitted. A certificate of completion is then issued.
 
-Los documentos (carta de aceptación y constancia) se pueden visualizar e imprimir desde el sistema.
+The documents (acceptance letter and certificate) can be viewed and printed from the system.
 
-## Módulos del frontend
+## Frontend Modules
 
-- **Panel:** indicadores y tareas pendientes según el rol.
-- **Ofertas:** registro, validación, cierre, consulta y postulación.
-- **Postulaciones:** seguimiento, decisión de la empresa, aprobación y retiro.
-- **Pasantías:** registro y validación de horas, evaluaciones, reasignación de tutores, cancelación y finalización.
-- **Actores:** verificación de empresas, creación de tutores y activación/desactivación de cuentas.
-- **Reportes:** indicadores de ofertas y pasantías, con exportación CSV.
-- **Perfil:** datos personales, de empresa y gestión de tutores empresariales.
+- **Dashboard:** indicators and pending tasks based on the user's role.
+- **Offers:** registration, validation, closing, viewing, and application.
+- **Applications:** tracking, company decisions, approval, and withdrawal.
+- **Internships:** logging and validation of hours, evaluations, reassignment of mentors, cancellation, and completion.
+- **Actors:** verification of companies, creation of mentors, and account activation/deactivation.
+- **Reports:** indicators for offers and internships, with CSV export functionality.
+- **Profile:** personal and company information, and management of corporate mentors.
 
-## API principal
+## Main API
 
-Todas las rutas inician con `/api` y, salvo el inicio de sesión y el registro, requieren sesión autenticada.
+All routes begin with `/api` and, with the exception of login and registration, require an authenticated session.
 
-| Método y ruta | Descripción |
+| Method and route | Description |
 | --- | --- |
-| `GET /health` | Estado del servicio |
-| `POST /auth/login` | Iniciar sesión |
-| `POST /auth/register` | Registro de estudiante o empresa |
-| `POST /auth/logout` | Cerrar sesión |
-| `GET /auth/me` | Sesión actual |
-| `GET /users` | Listar usuarios (coordinación) |
-| `POST /users` | Crear tutor académico o empresarial |
-| `PATCH /users/:id/active` | Activar o desactivar cuenta |
-| `GET /users/profile` | Perfil del usuario |
-| `PUT /users/profile` | Actualizar perfil |
-| `GET /companies` | Listar empresas |
-| `GET /companies/me` | Empresa del usuario autenticado |
-| `POST /companies/me/tutors` | Crear tutor empresarial |
-| `PATCH /companies/me/tutors/:id/active` | Activar o desactivar tutor |
-| `GET /companies/:id/tutors` | Tutores de una empresa |
-| `PATCH /companies/:id/verify` | Verificar empresa |
-| `GET /offers` | Listar ofertas con filtros |
-| `GET /offers/:id` | Detalle de oferta |
-| `POST /offers` | Registrar oferta |
-| `PUT /offers/:id` | Actualizar oferta |
-| `PATCH /offers/:id/validate` | Publicar o rechazar oferta |
-| `PATCH /offers/:id/close` | Cerrar oferta |
-| `POST /offers/:id/applications` | Postularse a una oferta |
-| `GET /applications` | Listar postulaciones |
-| `GET /applications/:id` | Detalle de postulación |
-| `PATCH /applications/:id/decision` | Decisión de la empresa |
-| `PATCH /applications/:id/withdraw` | Retirar postulación |
-| `POST /applications/:id/approve` | Aprobar y formalizar pasantía |
-| `GET /internships` | Listar pasantías |
-| `GET /internships/:id` | Detalle de pasantía |
-| `GET /internships/:id/certificate` | Constancia de culminación |
-| `POST /internships/:id/hours` | Registrar horas |
-| `PATCH /internships/:id/hours/:logId` | Validar o rechazar horas |
-| `POST /internships/:id/evaluations` | Registrar evaluación de tutor |
-| `PATCH /internships/:id/finalize` | Finalizar pasantía |
-| `PATCH /internships/:id/cancel` | Cancelar pasantía |
-| `PATCH /internships/:id/tutors` | Reasignar tutores |
-| `GET /reports/dashboard` | Indicadores del panel |
-| `GET /reports/offers` | Reporte de ofertas |
-| `GET /reports/internships` | Reporte de pasantías |
-| `GET /reports/internships/export.csv` | Exportación CSV |
+| `GET /health` | Service status |
+| `POST /auth/login` | Log in |
+| `POST /auth/register` | Register a student or company |
+| `POST /auth/logout` | Log out |
+| `GET /auth/me` | Current session |
+| `GET /users` | List users (coordination) |
+| `POST /users` | Create an academic or corporate tutor |
+| `PATCH /users/:id/active` | Activate or deactivate an account |
+| `GET /users/profile` | User profile |
+| `PUT /users/profile` | Update profile |
+| `GET /companies` | List companies |
+| `GET /companies/me` | Company of the authenticated user |
+| `POST /companies/me/tutors` | Create a corporate tutor |
+| `PATCH /companies/me/tutors/:id/active` | Activate or deactivate a tutor |
+| `GET /companies/:id/tutors` | Tutors for a specific company |
+| `PATCH /companies/:id/verify` | Verify a company |
+| `GET /offers` | List offers with filters |
+| `GET /offers/:id` | Offer details |
+| `POST /offers` | Register an offer |
+| `PUT /offers/:id` | Update an offer |
+| `PATCH /offers/:id/validate` | Publish or reject an offer |
+| `PATCH /offers/:id/close` | Close an offer |
+| `POST /offers/:id/applications` | Apply for an offer |
+| `GET /applications` | List applications |
+| `GET /applications/:id` | Application details |
+| `PATCH /applications/:id/decision` | Company decision |
+| `PATCH /applications/:id/withdraw` | Withdraw application |
+| `POST /applications/:id/approve` | Approve and formalize internship |
+| `GET /internships` | List internships |
+| `GET /internships/:id` | Internship details |
+| `GET /internships/:id/certificate` | Completion certificate |
+| `POST /internships/:id/hours` | Log hours |
+| `PATCH /internships/:id/hours/:logId` | Validate or reject hours |
+| `POST /internships/:id/evaluations` | Submit supervisor evaluation |
+| `PATCH /internships/:id/finalize` | Finalize internship |
+| `PATCH /internships/:id/cancel` | Cancel internship |
+| `PATCH /internships/:id/tutors` | Reassign supervisors |
+| `GET /reports/dashboard` | Dashboard metrics |
+| `GET /reports/offers` | Offers report |
+| `GET /reports/internships` | Internships report |
+| `GET /reports/internships/export.csv` | CSV export |
 
-Las respuestas exitosas usan la forma `{ "data": ... }` y los errores `{ "error": { "message": "...", "details": [...] } }`.
+Successful responses use the format `{ "data": ... }`, and errors use `{ "error": { "message": "...", "details": [...] } }`.
 
-## Pruebas
+## Tests
 
 ```bash
 npm test
 ```
 
-Las pruebas usan una base de datos temporal, ejecutan el flujo completo (oferta, postulación, aprobación, horas, evaluaciones, constancia) y verifican permisos por rol, registro público y restricciones para empresas no verificadas.
+The tests use a temporary database, execute the complete workflow (job offer, application, approval, hours, evaluations, certificate of completion), and verify role-based permissions, public registration, and restrictions for unverified companies.
 
-## Estructura del proyecto
+## Project structure
 
 ```text
 si/
@@ -176,13 +174,13 @@ si/
 └── package.json
 ```
 
-## Notas de seguridad y despliegue
+## Security and Deployment Notes
 
-- En producción define un `JWT_SECRET` largo y aleatorio y usa `NODE_ENV=production` para activar cookies `secure` (requiere HTTPS).
-- La base de datos SQLite se guarda en `data/pasantias.db`; respáldala periódicamente.
-- Para servir el sistema en una red local, inicia con `PORT=3000` y accede desde el navegador al equipo donde corre el servidor.
-- No publiques el archivo `.env` ni la base de datos en el repositorio.
+- In a production environment, define a long, random `JWT_SECRET` and set `NODE_ENV=production` to enable `secure` cookies (requires HTTPS).
+- The SQLite database is stored in `data/pasantias.db`; back it up periodically.
+- To host the system on a local network, start it using `PORT=3000` and access it via a web browser from another device on the same network.
+- Do not commit the `.env` file or the database to the repository.
 
-## Créditos
+## Credits
 
-Proyecto académico de Ingeniería de Software - Proyecto I, Licenciatura en Computación, Facultad Experimental de Ciencias, Universidad del Zulia.
+Academic project for Software Engineering – Project I, Bachelor’s Degree in Computing, Experimental Faculty of Sciences, University of Zulia.

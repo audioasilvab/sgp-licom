@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Sistema de Gestión de Pasantías Académicas - Universidad del Zulia"
+    />
+    <title>Iniciar sesión | Gestión de Pasantías Académicas</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body class="auth-body">
+    <main class="auth-shell">
+      <section class="auth-brand">
+        <div class="brand-seal">
+          <div class="brand-seal-mark">LUZ</div>
+          <div class="brand-seal-text">
+            Universidad del Zulia<br />Facultad Experimental de Ciencias
+          </div>
+        </div>
+        <p class="auth-eyebrow">Ingeniería de Software · Proyecto I</p>
+        <h1>Sistema de Gestión de Pasantías Académicas</h1>
+        <p class="lead">
+          Plataforma para planificar, organizar, coordinar y controlar las prácticas profesionales
+          de los estudiantes, sustituyendo el trámite disperso en papel por un flujo digital,
+          transparente y trazable.
+        </p>
+        <ul class="auth-features">
+          <li><span class="dot">1</span> Publicación y validación de ofertas con horas según el reglamento.</li>
+          <li><span class="dot">2</span> Postulación estudiantil con control de dobles postulaciones activas.</li>
+          <li><span class="dot">3</span> Doble validación: empresa y coordinación, con tutores asignados.</li>
+          <li><span class="dot">4</span> Seguimiento de horas, evaluaciones y constancia de culminación.</li>
+        </ul>
+        <p class="auth-brand-footer">
+          Licenciatura en Computación · Período II - 2026 · Desarrollo de Sistemas
+        </p>
+      </section>
+
+      <section class="auth-panel">
+        <div class="auth-card">
+          <div class="auth-card-head">
+            <h2 id="auth-title">Bienvenido de nuevo</h2>
+            <p id="auth-subtitle">Accede con tu cuenta institucional o empresarial.</p>
+          </div>
+
+          <div class="auth-tabs" role="tablist" aria-label="Acceso y registro">
+            <button type="button" class="auth-tab active" data-auth-tab="login" role="tab">
+              Iniciar sesión
+            </button>
+            <button type="button" class="auth-tab" data-auth-tab="register" role="tab">
+              Registrarse
+            </button>
+          </div>
+
+          <form id="login-form" class="auth-form" novalidate>
+            <div class="field">
+              <label for="login-email">Correo electrónico</label>
+              <input
+                id="login-email"
+                class="input"
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="nombre@institucion.edu.ve"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="login-password">Contraseña</label>
+              <input
+                id="login-password"
+                class="input"
+                type="password"
+                name="password"
+                autocomplete="current-password"
+                placeholder="Tu contraseña"
+                required
+              />
+            </div>
+            <button type="submit" class="btn btn-primary auth-submit">Entrar al sistema</button>
+          </form>
+
+          <form id="register-form" class="auth-form" hidden novalidate>
+            <input type="hidden" id="register-type" name="type" value="estudiante" />
+            <div class="type-switch" role="group" aria-label="Tipo de cuenta">
+              <button type="button" class="type-option active" data-register-type="estudiante">
+                Soy estudiante
+              </button>
+              <button type="button" class="type-option" data-register-type="empresa">
+                Soy empresa
+              </button>
+            </div>
+
+            <div class="field">
+              <label for="register-email">Correo electrónico</label>
+              <input
+                id="register-email"
+                class="input"
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="correo@ejemplo.com"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="register-password">Contraseña</label>
+              <input
+                id="register-password"
+                class="input"
+                type="password"
+                name="password"
+                autocomplete="new-password"
+                minlength="8"
+                placeholder="Mínimo 8 caracteres"
+                required
+              />
+            </div>
+
+            <div id="student-fields" class="auth-form" style="gap: 14px">
+              <div class="field">
+                <label for="student-name">Nombre completo</label>
+                <input id="student-name" class="input" name="fullName" placeholder="Nombre y apellido" />
+              </div>
+              <div class="field">
+                <label for="student-ci">Cédula de identidad</label>
+                <input id="student-ci" class="input" name="ci" placeholder="Ej. 28555111" />
+              </div>
+              <div class="field">
+                <label for="student-career">Carrera</label>
+                <input
+                  id="student-career"
+                  class="input"
+                  name="career"
+                  value="Licenciatura en Computación"
+                />
+              </div>
+              <div class="field">
+                <label for="student-semester">Semestre</label>
+                <input id="student-semester" class="input" type="number" name="semester" min="1" max="20" />
+              </div>
+              <div class="field">
+                <label for="student-credits">Créditos aprobados</label>
+                <input
+                  id="student-credits"
+                  class="input"
+                  type="number"
+                  name="creditsApproved"
+                  min="0"
+                  max="400"
+                />
+              </div>
+              <div class="field">
+                <label for="student-phone">Teléfono</label>
+                <input id="student-phone" class="input" name="phone" placeholder="+58 424-0000000" />
+              </div>
+            </div>
+
+            <div id="company-fields" class="auth-form" style="gap: 14px" hidden>
+              <div class="field">
+                <label for="company-name">Nombre de la empresa</label>
+                <input id="company-name" class="input" name="companyName" placeholder="Razón social" />
+              </div>
+              <div class="field">
+                <label for="company-rif">RIF</label>
+                <input id="company-rif" class="input" name="rif" placeholder="J-00000000-0" />
+              </div>
+              <div class="field">
+                <label for="company-sector">Sector</label>
+                <input id="company-sector" class="input" name="sector" placeholder="Tecnología, banca, industria..." />
+              </div>
+              <div class="field">
+                <label for="company-contact">Nombre del contacto</label>
+                <input id="company-contact" class="input" name="contactName" placeholder="Persona responsable" />
+              </div>
+              <div class="field">
+                <label for="company-phone">Teléfono de contacto</label>
+                <input id="company-phone" class="input" name="contactPhone" placeholder="+58 261-0000000" />
+              </div>
+              <div class="field">
+                <label for="company-address">Dirección</label>
+                <input id="company-address" class="input" name="address" placeholder="Ciudad y dirección fiscal" />
+              </div>
+              <div class="field">
+                <label for="company-website">Sitio web</label>
+                <input id="company-website" class="input" name="website" placeholder="https://..." />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit">Crear cuenta</button>
+          </form>
+
+          <div id="auth-message" class="auth-message" role="alert" aria-live="polite"></div>
+
+          <div class="demo-box">
+            <h3>Cuentas de demostración</h3>
+            <div class="demo-grid" id="demo-accounts">
+              <button
+                type="button"
+                class="demo-account"
+                data-email="coordinador@pasantias.edu.ve"
+              >
+                <strong>Coordinación</strong>
+                coordinador@pasantias.edu.ve
+              </button>
+              <button type="button" class="demo-account" data-email="estudiante@pasantias.edu.ve">
+                <strong>Estudiante</strong>
+                estudiante@pasantias.edu.ve
+              </button>
+              <button type="button" class="demo-account" data-email="empresa@techsoluciones.com">
+                <strong>Empresa</strong>
+                empresa@techsoluciones.com
+              </button>
+              <button
+                type="button"
+                class="demo-account"
+                data-email="tutor.academico@pasantias.edu.ve"
+              >
+                <strong>Tutor académico</strong>
+                tutor.academico@pasantias.edu.ve
+              </button>
+              <button
+                type="button"
+                class="demo-account"
+                data-email="tutor.empresarial@techsoluciones.com"
+              >
+                <strong>Tutor empresarial</strong>
+                tutor.empresarial@techsoluciones.com
+              </button>
+              <button type="button" class="demo-account" data-email="carlos@pasantias.edu.ve">
+                <strong>Estudiante con postulación</strong>
+                carlos@pasantias.edu.ve
+              </button>
+            </div>
+            <p class="demo-password">Contraseña de todas las cuentas: <code>Pasantia123*</code></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/login.js"></script>
+  </body>
+</html>

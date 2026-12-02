@@ -1,0 +1,36 @@
+{
+  "name": "sistema-pasantias-academicas",
+  "version": "1.0.0",
+  "description": "Sistema de gestión de pasantías académicas - Universidad del Zulia (Proyecto I - Ingeniería de Software)",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:seed": "node src/db/seed.js",
+    "db:reset": "node scripts/reset-db.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js"
+  },
+  "keywords": [
+    "pasantias",
+    "practicas-profesionales",
+    "express",
+    "sqlite",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "zod": "^3.25.76"
+  }
+}

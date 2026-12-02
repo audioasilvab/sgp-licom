@@ -5,7 +5,7 @@ Web application for managing the academic internship process for the Bachelor’
 The system incorporates the five participants in the process (coordination, student, company, academic supervisor, and workplace supervisor), a dual validation process for applications, hour tracking, supervisor evaluations, and the issuance of acceptance letters and certificates of completion.
 
 > [!NOTE]
-> This project does not aim to produce a definitive or fully functional application; rather, it seeks to observe and analyze what an artificial intelligence tool—such as OpenCOde—is capable of generating based on a simple, general description of a problem.
+> This initial experiment does not aim to produce a final or fully functional application; rather, it seeks to observe and analyze what an artificial intelligence tool—such as OpenCode—is capable of generating based on a general description of the problem.
 
 ## Technologies
 
